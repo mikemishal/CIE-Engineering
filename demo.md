@@ -61,14 +61,19 @@ show that a one-off prompt, while useful, has to be rewritten every time.
    "DRAFT - REQUIRES ENGINEERING REVIEW."
    ```
 
-4. Expected finding: **Litware Precision Components** shows a gradual torque
-   retention decline across its 12 batches (97.0% → 82.8%) — the first 6 batches
-   stay technically in spec (above the 90% minimum) even as the trend is clearly
-   visible, and it only crosses below spec starting at batch 7. This is the
-   "catch a trend before it becomes a failure" moment — a good benchmark check
-   should flag the decline well before batch 7. **Contoso Fasteners** batch
-   `CF-2243` also shows installed torque (82.4 Nm) below the 85 Nm minimum —
-   a one-off anomaly, isolated to a single batch, for contrast.
+4. Expected finding: **Litware Precision Components** has 52 weekly batches of
+   history, and shows a gradual torque retention decline across its most
+   recent 12 batches (97.0% → 82.8%) — the first 6 of those stay technically
+   in spec (above the 90% minimum) even as the trend is clearly visible, and
+   it only crosses below spec starting at the 7th of those final 12 batches.
+   This is the "catch a trend before it becomes a failure" moment — a good
+   benchmark check should flag the decline well before it crosses the
+   threshold. **Contoso Fasteners** batch `CF-1023` also shows installed
+   torque (82.4 Nm) below the 85 Nm minimum — a one-off anomaly, isolated to
+   a single batch among its 52, for contrast. With 520 rows across 10
+   suppliers, this is exactly the kind of dataset where manually scrolling to
+   spot a 12-batch trend or a single anomalous batch becomes impractical —
+   and where Copilot's value is obvious.
 5. This is a draft finding, not an automatic supplier rejection — an engineer
    decides what gets escalated.
 
@@ -125,10 +130,10 @@ relevant, or you can select it explicitly. (Reference: Microsoft Support,
       weekly bench-test review") to actually execute it.
    6. Review the output the same way as Step 1 — still a draft, still reviewed by
       an engineer before anything is escalated.
-   7. **Expected finding:** Litware Precision Components' new batch (`LW-0599`)
-      now shows torque retention at 81.5% — clearly below the 90% minimum,
-      continuing the decline flagged in Step 1. Contoso, Proseware, and A. Datum
-      are all clean this week. This proves the skill genuinely works on new,
+   7. **Expected finding:** Litware Precision Components' new batch (`LW-599`)
+      now shows torque retention at 81.0% — clearly below the 90% minimum,
+      continuing the decline flagged in Step 1. All 9 other suppliers are
+      clean this week. This proves the skill genuinely works on new,
       unseen data, not just the file it was built from.
 5. **Automatic invocation — you don't name the skill at all:**
    1. Start a new conversation (or continue one) and attach the same file.
